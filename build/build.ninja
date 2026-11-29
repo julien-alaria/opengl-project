@@ -105,6 +105,41 @@ build carre.exe: C_EXECUTABLE_LINKER__carre_ CMakeFiles/carre.dir/etape2_carre.c
   TARGET_PDB = carre.exe.dbg
   TARGET_SUPPORT_DIR = CMakeFiles\carre.dir
 
+# =============================================================================
+# Object build statements for EXECUTABLE target cube
+
+
+#############################################
+# Order-only phony target for cube
+
+build cmake_object_order_depends_target_cube: phony || .
+
+build CMakeFiles/cube.dir/etape3_cube.c.obj: C_COMPILER__cube_unscanned_ C$:/Users/Julien/Documents/dev/git_repos/opengl-project/etape3_cube.c || cmake_object_order_depends_target_cube
+  DEFINES = -DASSETS_DIR=\"C:/Users/Julien/Documents/dev/git_repos/opengl-project/textures\" -DGLFW_DLL
+  DEP_FILE = CMakeFiles\cube.dir\etape3_cube.c.obj.d
+  FLAGS = -std=gnu11 -Wall -Wextra
+  OBJECT_DIR = CMakeFiles\cube.dir
+  OBJECT_FILE_DIR = CMakeFiles\cube.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\cube.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target cube
+
+
+#############################################
+# Link the executable cube.exe
+
+build cube.exe: C_EXECUTABLE_LINKER__cube_ CMakeFiles/cube.dir/etape3_cube.c.obj | C$:/msys64/ucrt64/lib/libglfw3.dll.a C$:/msys64/ucrt64/lib/libglew32.dll.a
+  LINK_LIBRARIES = -lopengl32  C:/msys64/ucrt64/lib/libglfw3.dll.a  C:/msys64/ucrt64/lib/libglew32.dll.a  -lopengl32  -lglu32  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+  OBJECT_DIR = CMakeFiles\cube.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = cube.exe
+  TARGET_IMPLIB = libcube.dll.a
+  TARGET_PDB = cube.exe.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\cube.dir
+
 
 #############################################
 # Utility command for edit_cache
@@ -133,6 +168,8 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
 build carre: phony carre.exe
 
+build cube: phony cube.exe
+
 build triangle: phony triangle.exe
 
 # =============================================================================
@@ -143,7 +180,7 @@ build triangle: phony triangle.exe
 #############################################
 # Folder: C:/Users/Julien/Documents/dev/git_repos/opengl-project/build
 
-build all: phony triangle.exe carre.exe
+build all: phony triangle.exe carre.exe cube.exe
 
 # =============================================================================
 # Built-in targets

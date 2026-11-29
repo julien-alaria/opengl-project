@@ -48,9 +48,11 @@ Lancement :
  
 ./build/triangle.exe    # étape 1 (Windows)
 ./build/carre.exe       # étape 2 (Windows)
+./build/cube.exe        # étape 3 (Windows)
 
 ./build/triangle        # étape 1 (Linux)
 ./build/carre           # étape 2 (Linux)
+./build/cube            # étape 3 (Linux)
 
 Appuier sur **Esc** pour quitter.
 

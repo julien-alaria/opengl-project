@@ -18,7 +18,15 @@ add_executable(carre etape2_carre.c)
 target_compile_options(carre PRIVATE -Wall -Wextra)
 target_compile_definitions(carre PRIVATE ASSETS_DIR="${CMAKE_SOURCE_DIR}/textures")
 target_link_libraries(carre PRIVATE OpenGL::GL glfw GLEW::GLEW)
-# Sous Linux, stb_image a besoin de la bibliotheque mathematique (libm)
+
+# Etape 3 : cube 3D qui tourne
+add_executable(cube etape3_cube.c)
+target_compile_options(cube PRIVATE -Wall -Wextra)
+target_compile_definitions(cube PRIVATE ASSETS_DIR="${CMAKE_SOURCE_DIR}/textures")
+target_link_libraries(cube PRIVATE OpenGL::GL glfw GLEW::GLEW)
+
+# Sous Linux, stb_image et math3d.h ont besoin de la bibliotheque mathematique (libm)
 if(UNIX)
     target_link_libraries(carre PRIVATE m)
+    target_link_libraries(cube PRIVATE m)
 endif()

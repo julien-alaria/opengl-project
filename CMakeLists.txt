@@ -8,6 +8,17 @@ find_package(OpenGL REQUIRED)
 find_package(glfw3 REQUIRED)
 find_package(GLEW REQUIRED)
 
-add_executable(triangle main.c)
+# Etape 1 : triangle colore
+add_executable(triangle etape1_triangle.c)
 target_compile_options(triangle PRIVATE -Wall -Wextra)
 target_link_libraries(triangle PRIVATE OpenGL::GL glfw GLEW::GLEW)
+
+# Etape 2 : carre texture
+add_executable(carre etape2_carre.c)
+target_compile_options(carre PRIVATE -Wall -Wextra)
+target_compile_definitions(carre PRIVATE ASSETS_DIR="${CMAKE_SOURCE_DIR}/textures")
+target_link_libraries(carre PRIVATE OpenGL::GL glfw GLEW::GLEW)
+# Sous Linux, stb_image a besoin de la bibliotheque mathematique (libm)
+if(UNIX)
+    target_link_libraries(carre PRIVATE m)
+endif()

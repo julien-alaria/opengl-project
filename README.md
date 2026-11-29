@@ -46,10 +46,11 @@ cmake --build build
  
 Lancement :
  
-```bash
-./build/triangle.exe    # Windows
-./build/triangle        # Linux
-```
+./build/triangle.exe    # étape 1 (Windows)
+./build/carre.exe       # étape 2 (Windows)
+
+./build/triangle        # étape 1 (Linux)
+./build/carre           # étape 2 (Linux)
 
 Appuier sur **Esc** pour quitter.
 

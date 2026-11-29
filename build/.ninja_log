@@ -1,3 +1,7 @@
 # ninja log v7
 11	120	8176085437215207	CMakeFiles/triangle.dir/main.c.obj	2c19c16dc78bfb27
 121	218	8176085438301345	triangle.exe	ac061d9ff5e12312
+15	186	8176909098136456	CMakeFiles/triangle.dir/etape1_triangle.c.obj	eb9b23647c966b9d
+13	166	8176909951699328	triangle.exe	20a589b4f8acee5d
+9	344	8176909951659329	CMakeFiles/carre.dir/etape2_carre.c.obj	44676a63bec813d3
+345	429	8176909955013908	carre.exe	7f33f3a1f5eb1ce3

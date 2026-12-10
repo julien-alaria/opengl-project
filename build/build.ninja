@@ -140,6 +140,41 @@ build cube.exe: C_EXECUTABLE_LINKER__cube_ CMakeFiles/cube.dir/etape3_cube.c.obj
   TARGET_PDB = cube.exe.dbg
   TARGET_SUPPORT_DIR = CMakeFiles\cube.dir
 
+# =============================================================================
+# Object build statements for EXECUTABLE target camera
+
+
+#############################################
+# Order-only phony target for camera
+
+build cmake_object_order_depends_target_camera: phony || .
+
+build CMakeFiles/camera.dir/etape4_camera.c.obj: C_COMPILER__camera_unscanned_ C$:/Users/Julien/Documents/dev/git_repos/opengl-project/etape4_camera.c || cmake_object_order_depends_target_camera
+  DEFINES = -DASSETS_DIR=\"C:/Users/Julien/Documents/dev/git_repos/opengl-project/textures\" -DGLFW_DLL
+  DEP_FILE = CMakeFiles\camera.dir\etape4_camera.c.obj.d
+  FLAGS = -std=gnu11 -Wall -Wextra
+  OBJECT_DIR = CMakeFiles\camera.dir
+  OBJECT_FILE_DIR = CMakeFiles\camera.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\camera.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target camera
+
+
+#############################################
+# Link the executable camera.exe
+
+build camera.exe: C_EXECUTABLE_LINKER__camera_ CMakeFiles/camera.dir/etape4_camera.c.obj | C$:/msys64/ucrt64/lib/libglfw3.dll.a C$:/msys64/ucrt64/lib/libglew32.dll.a
+  LINK_LIBRARIES = -lopengl32  C:/msys64/ucrt64/lib/libglfw3.dll.a  C:/msys64/ucrt64/lib/libglew32.dll.a  -lopengl32  -lglu32  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+  OBJECT_DIR = CMakeFiles\camera.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = camera.exe
+  TARGET_IMPLIB = libcamera.dll.a
+  TARGET_PDB = camera.exe.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\camera.dir
+
 
 #############################################
 # Utility command for edit_cache
@@ -166,6 +201,8 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 # =============================================================================
 # Target aliases.
 
+build camera: phony camera.exe
+
 build carre: phony carre.exe
 
 build cube: phony cube.exe
@@ -180,7 +217,7 @@ build triangle: phony triangle.exe
 #############################################
 # Folder: C:/Users/Julien/Documents/dev/git_repos/opengl-project/build
 
-build all: phony triangle.exe carre.exe cube.exe
+build all: phony triangle.exe carre.exe cube.exe camera.exe
 
 # =============================================================================
 # Built-in targets

@@ -25,8 +25,15 @@ target_compile_options(cube PRIVATE -Wall -Wextra)
 target_compile_definitions(cube PRIVATE ASSETS_DIR="${CMAKE_SOURCE_DIR}/textures")
 target_link_libraries(cube PRIVATE OpenGL::GL glfw GLEW::GLEW)
 
+# Etape 4: implementation de camera
+add_executable(camera etape4_camera.c)
+target_compile_options(camera PRIVATE -Wall -Wextra)
+target_compile_definitions(camera PRIVATE ASSETS_DIR="${CMAKE_SOURCE_DIR}/textures")
+target_link_libraries(camera PRIVATE OpenGL::GL glfw GLEW::GLEW)
+
 # Sous Linux, stb_image et math3d.h ont besoin de la bibliotheque mathematique (libm)
 if(UNIX)
     target_link_libraries(carre PRIVATE m)
     target_link_libraries(cube PRIVATE m)
+    target_link_libraries(camera PRIVATE m)
 endif()

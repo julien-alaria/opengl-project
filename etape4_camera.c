@@ -231,6 +231,10 @@ int main(void)
     glUniform1i(glGetUniformLocation(program, "uTexture"), 0);
     GLint loc_mvp = glGetUniformLocation(program, "uMVP");
 
+    float yaw = 0.0f;
+    float pitch = 0.5f;
+    float position[3] = {0.0f, 0.0f, 3.0f};
+
     while (!glfwWindowShouldClose(window)) {
         if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
             glfwSetWindowShouldClose(window, GLFW_TRUE);
@@ -249,7 +253,11 @@ int main(void)
 
         /* VUE : la camera. Au lieu de deplacer la camera vers l'arriere,
          * on recule tout le monde de 3 unites (c'est equivalent). */
-        mat4 vue = mat4_translate(0.0f, 0.0f, -3.0f);
+        mat4 vue = mat4_mul(
+        mat4_rotate(-pitch, 1.0f, 0.0f, 0.0f),
+        mat4_mul(
+        mat4_rotate(-yaw, 0.0f, 1.0f, 0.0f),
+        mat4_translate(-position[0], -position[1], -position[2])));
 
         /* PROJECTION : la perspective (champ de vision de 45 degres). */
         mat4 projection = mat4_perspective(radians(45.0f),

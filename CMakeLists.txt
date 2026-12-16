@@ -31,9 +31,16 @@ target_compile_options(camera PRIVATE -Wall -Wextra)
 target_compile_definitions(camera PRIVATE ASSETS_DIR="${CMAKE_SOURCE_DIR}/textures")
 target_link_libraries(camera PRIVATE OpenGL::GL glfw GLEW::GLEW)
 
+# Etape 5: implementation d'un monde
+add_executable(monde etape5_monde.c)
+target_compile_options(monde PRIVATE -Wall -Wextra)
+target_compile_definitions(monde PRIVATE ASSETS_DIR="${CMAKE_SOURCE_DIR}/textures")
+target_link_libraries(monde PRIVATE OpenGL::GL glfw GLEW::GLEW)
+
 # Sous Linux, stb_image et math3d.h ont besoin de la bibliotheque mathematique (libm)
 if(UNIX)
     target_link_libraries(carre PRIVATE m)
     target_link_libraries(cube PRIVATE m)
     target_link_libraries(camera PRIVATE m)
+    target_link_libraries(monde PRIVATE m)
 endif()
